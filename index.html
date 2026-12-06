@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qamqor Jol — Социальная помощь в Казахстане</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">QJ</span>
+      <span>Qamqor Jol</span>
+    </div>
+
+    <div class="controls">
+      <div class="lang-switch" role="group" aria-label="Язык / Тіл">
+        <button id="btn-kz" type="button" data-lang="kz">KZ</button>
+        <button id="btn-ru" type="button" data-lang="ru" class="active">RU</button>
+      </div>
+
+      <button id="btn-font" type="button" aria-pressed="false">A+ Крупный текст</button>
+      <button id="btn-contrast" type="button" aria-pressed="false">Контраст</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Понятный маршрут социальной помощи для людей 50+</h1>
+      <p id="hero-subtitle">Выберите тему или напишите свой вопрос простыми словами. Помощник задаст по одному уточняющему вопросу и подскажет шаги, документы и куда обратиться.</p>
+
+      <div id="topics" class="topics" role="group" aria-label="Популярные темы"></div>
+    </section>
+
+    <section class="chat-box" aria-label="Чат с помощником Qamqor Jol">
+      <div class="chat-header">
+        <h2 id="chat-title">Помощник Qamqor Jol</h2>
+        <button id="btn-reset" type="button" class="reset-btn">Начать заново</button>
+      </div>
+
+      <div id="privacy-note" class="privacy-note">
+        Не пишите в чат ИИН, номер телефона и точный домашний адрес.
+      </div>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <div id="quick-replies" class="quick-replies" aria-label="Быстрые ответы"></div>
+
+      <div id="error-banner" class="error-banner" role="alert">
+        <span id="error-text">Что-то пошло не так. Попробуйте ещё раз или позвоните на 1414.</span>
+        <button id="btn-retry" type="button">Повторить</button>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <label for="user-input" class="visually-hidden" style="position:absolute;left:-9999px;">Ваше сообщение</label>
+        <input
+          id="user-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Напишите ваш вопрос, например: как оформить пенсию..."
+        />
+        <button id="btn-send" type="submit" class="send-btn">Отправить</button>
+      </form>
+    </section>
+
+    <footer id="footer-info" class="footer-info">
+      Справочный помощник Qamqor Jol не является государственным органом и не собирает личные данные. Официальная консультация: 1414, egov.kz, ЦОН.
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
