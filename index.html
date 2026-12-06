@@ -3,113 +3,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qamqor Jol — Социальный навигатор 50+ (Казахстан)</title>
+  <title>Qamqor Jol — Социальная помощь в Казахстане</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-wrap">
-      <div class="brand-mark" aria-hidden="true">QJ</div>
-      <div>
-        <h1 id="brand-title" class="brand-title">Qamqor Jol</h1>
-        <p id="brand-sub" class="brand-sub">Понятный навигатор социальной помощи для людей 50+</p>
-      </div>
+    <div class="brand">
+      <span class="brand-badge">QJ</span>
+      <span>Qamqor Jol</span>
     </div>
 
-    <div class="topbar-actions">
-      <div class="lang-group" role="group" aria-label="Язык / Тіл">
-        <button id="btn-kz" class="lang-btn" type="button" data-lang="kz">ҚАЗ</button>
-        <button id="btn-ru" class="lang-btn active" type="button" data-lang="ru">РУС</button>
+    <div class="controls">
+      <div class="lang-switch" role="group" aria-label="Язык / Тіл">
+        <button id="btn-kz" type="button" data-lang="kz">KZ</button>
+        <button id="btn-ru" type="button" data-lang="ru" class="active">RU</button>
       </div>
-      <button id="btn-font-cycle" class="soft-btn" type="button">A+ Шрифт</button>
-      <button id="btn-settings-toggle" class="soft-btn" type="button" aria-expanded="false">Настройки</button>
+
+      <button id="btn-font" type="button" aria-pressed="false">A+ Крупный текст</button>
+      <button id="btn-contrast" type="button" aria-pressed="false">Контраст</button>
     </div>
   </header>
 
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Темы и официальные контакты">
-      <section class="card">
-        <h2 id="topics-heading" class="card-title">Темы помощи (10+)</h2>
-        <p id="topics-desc" class="card-desc">Нажмите на тему слева, чтобы начать маршрут по шагам.</p>
-        <div id="topics-list" class="topics-list"></div>
-      </section>
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Понятный маршрут социальной помощи для людей 50+</h1>
+      <p id="hero-subtitle">Выберите тему или напишите свой вопрос простыми словами. Помощник задаст по одному уточняющему вопросу и подскажет шаги, документы и куда обратиться.</p>
 
-      <section class="card official-card">
-        <h2 id="official-heading" class="card-title">Официальные консультации</h2>
-        <ul id="official-list" class="official-list"></ul>
-      </section>
-    </aside>
+      <div id="topics" class="topics" role="group" aria-label="Популярные темы"></div>
+    </section>
 
-    <main class="main-column">
-      <section class="disclaimer-banner" aria-label="Важная информация">
-        <div>
-          <h2 id="disclaimer-title" class="disclaimer-title">Справочный сервис — не государственный орган</h2>
-          <p id="disclaimer-text" class="disclaimer-text">
-            Qamqor Jol не принимает заявления, не выдаёт справки и не собирает личные данные. Не пишите в чат ИИН, телефон и точный адрес.
-          </p>
-        </div>
-      </section>
+    <section class="chat-box" aria-label="Чат с помощником Qamqor Jol">
+      <div class="chat-header">
+        <h2 id="chat-title">Помощник Qamqor Jol</h2>
+        <button id="btn-reset" type="button" class="reset-btn">Начать заново</button>
+      </div>
 
-      <section class="card chat-panel" aria-label="Помощник Qamqor Jol">
-        <div class="chat-top">
-          <div>
-            <h2 id="chat-heading" class="chat-heading">Личный маршрут помощи</h2>
-            <p id="chat-sub" class="chat-sub">Задаём по одному простому вопросу и собираем понятный план действий</p>
-          </div>
-          <div class="chat-controls">
-            <button id="btn-reset" class="soft-btn" type="button">Новый диалог</button>
-          </div>
-        </div>
+      <div id="privacy-note" class="privacy-note">
+        Не пишите в чат ИИН, номер телефона и точный домашний адрес.
+      </div>
 
-        <div id="settings-drawer" class="settings-drawer" aria-label="Настройки отображения">
-          <strong id="settings-title" class="card-title">Настройки экрана и комфорта</strong>
-          <div class="settings-grid">
-            <div class="setting-group">
-              <span id="setting-theme-label" class="setting-label">Оттенки экрана</span>
-              <div class="setting-btns">
-                <button id="theme-calm" class="soft-btn active" type="button">Мягкий день</button>
-                <button id="theme-warm" class="soft-btn" type="button">Тёплый вечер</button>
-                <button id="theme-contrast" class="soft-btn" type="button">Контрастный</button>
-              </div>
-            </div>
-            <div class="setting-group">
-              <span id="setting-size-label" class="setting-label">Размер текста</span>
-              <div class="setting-btns">
-                <button id="size-normal" class="soft-btn active" type="button">Обычный</button>
-                <button id="size-large" class="soft-btn" type="button">Крупный</button>
-                <button id="size-xlarge" class="soft-btn" type="button">Очень крупный</button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
 
-        <div id="messages-area" class="messages-area" role="log" aria-live="polite"></div>
+      <div id="quick-replies" class="quick-replies" aria-label="Быстрые ответы"></div>
 
-        <div id="quick-bar" class="quick-bar" aria-label="Быстрые ответы"></div>
+      <div id="error-banner" class="error-banner" role="alert">
+        <span id="error-text">Что-то пошло не так. Попробуйте ещё раз или позвоните на 1414.</span>
+        <button id="btn-retry" type="button">Повторить</button>
+      </div>
 
-        <div id="error-box" class="error-box" role="alert">
-          <span id="error-text">Связь с помощником прервалась. Попробуйте ещё раз или позвоните на 1414.</span>
-          <button id="btn-retry" class="soft-btn" type="button">Повторить</button>
-        </div>
+      <form id="chat-form" class="composer">
+        <label for="user-input" class="visually-hidden" style="position:absolute;left:-9999px;">Ваше сообщение</label>
+        <input
+          id="user-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Напишите ваш вопрос, например: как оформить пенсию..."
+        />
+        <button id="btn-send" type="submit" class="send-btn">Отправить</button>
+      </form>
+    </section>
 
-        <form id="composer-form" class="composer-form">
-          <label for="composer-input" style="position:absolute;left:-9999px;">Ваш вопрос</label>
-          <input
-            id="composer-input"
-            class="composer-input"
-            type="text"
-            autocomplete="off"
-            placeholder="Например: мне 58 лет, хочу узнать про пенсию и стаж..."
-          />
-          <button id="btn-send" class="send-btn" type="submit">Отправить</button>
-        </form>
-      </section>
-
-      <footer id="site-footer" class="site-footer">
-        Qamqor Jol · Справочный помощник для граждан 50+ в Казахстане · Официальные каналы: 1414, egov.kz, ЦОН.
-      </footer>
-    </main>
-  </div>
+    <footer id="footer-info" class="footer-info">
+      Справочный помощник Qamqor Jol не является государственным органом и не собирает личные данные. Официальная консультация: 1414, egov.kz, ЦОН.
+    </footer>
+  </main>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
